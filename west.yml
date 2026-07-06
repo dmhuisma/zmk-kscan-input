@@ -1,0 +1,8 @@
+manifest:
+  remotes:
+    - name: dmhuisma
+      url-base: https://github.com/dmhuisma
+  projects:
+    - name: zmk-kscan-input
+      remote: dmhuisma
+      import: west.yml
