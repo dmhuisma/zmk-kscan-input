@@ -1,0 +1,60 @@
+# Copyright (c) 2026 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: |
+  Zephyr Input key event to ZMK kscan adapter.
+
+  This binding exposes a Zephyr Input subsystem device that reports
+  INPUT_EV_KEY events as a normal ZMK kscan device. Each entry in mappings is
+  a three-cell tuple:
+
+    <input-code row column>
+
+  For example:
+
+    #include <zephyr/dt-bindings/input/input-event-codes.h>
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-input";
+        input-device = <&adc_buttons>;
+        mappings = <
+            INPUT_KEY_0 0 0
+            INPUT_KEY_1 0 1
+        >;
+    };
+
+compatible: "zmk,kscan-input"
+
+include: kscan.yaml
+
+properties:
+  input-device:
+    type: phandle
+    required: true
+    description: |
+      Zephyr Input subsystem device that produces INPUT_EV_KEY events.
+
+  mappings:
+    type: array
+    required: true
+    description: |
+      Flat array of input-code, row, column tuples. Input codes are Zephyr
+      INPUT_KEY_* or INPUT_BTN_* values from input-event-codes.h. Duplicate
+      input codes and duplicate row/column targets are rejected during driver
+      initialization.
+
+  debounce-period-ms:
+    type: int
+    default: 0
+    description: |
+      Debounce period in milliseconds. A state change is reported only after
+      the complete mapped input state has remained unchanged for this period.
+      A value of 0 disables debouncing and reports events immediately.
+
+  require-idle-before-press:
+    type: boolean
+    description: |
+      Require a debounced all-released state before accepting a different
+      pressed state. This is useful for one-key-at-a-time ADC resistor ladders,
+      whose voltage may briefly settle at another key's level during release.
+      Do not enable this for devices that need chord or rollover support.

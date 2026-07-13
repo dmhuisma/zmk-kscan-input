@@ -1,0 +1,5 @@
+# Copyright (c) 2026 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+config SHIELD_KSCAN_INPUT_ADC_EXAMPLE
+	def_bool $(shields_list_contains,kscan_input_adc_example)

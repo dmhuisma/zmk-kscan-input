@@ -1,0 +1,48 @@
+/*
+ * Copyright (c) 2026 The ZMK Contributors
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	chosen {
+		zmk,kscan = &kscan0;
+		zmk,matrix-transform = &default_transform;
+	};
+
+	default_transform: keymap_transform_0 {
+		compatible = "zmk,matrix-transform";
+		columns = <2>;
+		rows = <1>;
+		map = <RC(0,0) RC(0,1)>;
+	};
+
+	adc_buttons: adc-buttons {
+		compatible = "adc-keys";
+		io-channels = <&adc 0>;
+		keyup-threshold-mv = <3300>;
+
+		button0 {
+			press-thresholds-mv = <1700>;
+			zephyr,code = <INPUT_KEY_0>;
+		};
+
+		button1 {
+			press-thresholds-mv = <2200>;
+			zephyr,code = <INPUT_KEY_1>;
+		};
+	};
+
+	kscan0: kscan {
+		compatible = "zmk,kscan-input";
+		input-device = <&adc_buttons>;
+		/* debounce-period-ms = <30>; */ /* Optional: uncomment to enable debouncing */
+		mappings = <
+			INPUT_KEY_0 0 0
+			INPUT_KEY_1 0 1
+		>;
+	};
+};

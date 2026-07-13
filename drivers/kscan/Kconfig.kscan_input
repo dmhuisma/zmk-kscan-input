@@ -1,0 +1,17 @@
+DT_COMPAT_ZMK_KSCAN_INPUT := zmk,kscan-input
+
+menuconfig ZMK_KSCAN_INPUT
+	bool "ZMK KScan Input support"
+	default $(dt_compat_enabled,$(DT_COMPAT_ZMK_KSCAN_INPUT))
+	depends on KSCAN
+	select INPUT
+	help
+	  Enable the ZMK kscan adapter for Zephyr Input subsystem key events.
+
+if ZMK_KSCAN_INPUT
+
+module = ZMK_KSCAN_INPUT
+module-str = zmk kscan input
+source "subsys/logging/Kconfig.template.log_config"
+
+endif

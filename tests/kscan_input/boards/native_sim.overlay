@@ -1,0 +1,35 @@
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	fake_input_device: fake-input-device {
+		compatible = "vnd,input-device";
+	};
+
+	fake_debounced_input_device: fake-debounced-input-device {
+		compatible = "vnd,input-device";
+	};
+
+	kscan_input: kscan-input {
+		compatible = "zmk,kscan-input";
+		input-device = <&fake_input_device>;
+		mappings = <
+			INPUT_KEY_0 0 0
+			INPUT_KEY_1 0 1
+			INPUT_KEY_2 1 0
+			INPUT_KEY_3 1 1
+		>;
+	};
+
+	kscan_input_debounced: kscan-input-debounced {
+		compatible = "zmk,kscan-input";
+		input-device = <&fake_debounced_input_device>;
+		debounce-period-ms = <30>;
+		require-idle-before-press;
+		mappings = <
+			INPUT_KEY_0 0 0
+			INPUT_KEY_1 0 1
+			INPUT_KEY_2 1 0
+			INPUT_KEY_3 1 1
+		>;
+	};
+};

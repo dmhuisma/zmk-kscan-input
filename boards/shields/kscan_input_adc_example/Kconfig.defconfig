@@ -1,0 +1,12 @@
+# Copyright (c) 2026 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+if SHIELD_KSCAN_INPUT_ADC_EXAMPLE
+
+config ZMK_KSCAN_INPUT
+	default y
+
+config INPUT_ADC_KEYS
+	default y
+
+endif
